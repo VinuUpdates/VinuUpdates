@@ -1,0 +1,13 @@
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#000;color:#fff;line-height:1.6}
+a{color:#fff}.topbar{position:sticky;top:0;background:#050505;border-bottom:1px solid #333;padding:14px 5%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;z-index:10}
+.brand{display:flex;gap:12px;align-items:center}.logo{background:#fff;color:#000;font-weight:900;padding:12px;border-radius:12px}.brand h1{margin:0;font-size:28px}.brand p{margin:0;color:#ccc}
+nav{display:flex;gap:14px;flex-wrap:wrap;align-items:center}nav a{text-decoration:none;font-weight:bold}nav a:hover{text-decoration:underline}
+.hero{text-align:center;padding:70px 5%;background:radial-gradient(circle at top,#222,#000 65%)}.hero h2{font-size:clamp(34px,6vw,64px);margin:10px 0}.pill{display:inline-block;border:1px solid #fff;border-radius:999px;padding:6px 14px}.credit{color:#ddd;font-weight:bold}
+.searchbox input,.decoder input{width:min(680px,92%);padding:15px;border-radius:12px;border:1px solid #555;background:#111;color:#fff;font-size:16px}
+.section{padding:45px 5%}.section h2{font-size:32px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:#111;border:1px solid #333;border-radius:16px;padding:20px}.card:hover{border-color:#fff}.btn,button{display:inline-block;background:#fff;color:#000;border:0;border-radius:10px;padding:11px 16px;font-weight:bold;cursor:pointer;text-decoration:none}
+table{width:100%;border-collapse:collapse}th,td{border:1px solid #444;padding:8px;text-align:left}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.tab{background:#222;color:#fff}.tab.active{background:#fff;color:#000}
+.decoder{display:flex;gap:10px;flex-wrap:wrap}.result-box{margin-top:16px;background:#111;border:1px solid #444;border-radius:14px;padding:18px;white-space:pre-line}
+footer{text-align:center;padding:35px 5%;border-top:1px solid #333;color:#ddd}
+@media(max-width:640px){.topbar{position:static}.decoder{flex-direction:column}.decoder button{width:100%}}

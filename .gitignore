@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# VS Code / OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Secrets - never upload these to GitHub
+*.key
+*.pem
+secrets.json
+config.local.json
