@@ -185,3 +185,59 @@ git push
 ---
 
 **Producer / Developer: Vinayak Bommakanti © 2026–2029**
+
+---
+
+# VinuUpdates v2 — New Features & Commands
+
+## What is new in v2
+- New **V logo** for VinuUpdates (own white-V-on-black logo, triangle-inspired like modern tech logos — not the Vercel logo).
+- **Subject-wise opening:** tap any subject card to open its regulation, semester, credits and syllabus units.
+- **Results with credits & marks:** internal, external, total, credits, grade, PASS/FAIL format for BTech, MTech, BPharmacy, MPharmacy, MBA, MCA, PharmD (sample table labelled SAMPLE — real results only on official portals).
+- **Hall ticket & marks memo:** Name, Father Name, Hall Ticket No, Batch Year, Course/Branch, Regulation/Semester + subject marks. Typed details stay in the browser only — nothing is sent or saved.
+- **Updates / timetables / notifications** section with official links.
+- **School SSC, Intermediate, Diploma (Telangana)** results + syllabus sections with official board links:
+  - SSC: https://bse.telangana.gov.in and https://results.bse.telangana.gov.in
+  - Intermediate: https://tgbie.cgg.gov.in and https://results.cgg.gov.in
+  - Diploma SBTET: https://sbtet.telangana.gov.in
+- **Autonomous vs Non-Autonomous** colleges explanation: autonomous = college exam cell/website; non-autonomous = JNTUH portal https://results.jntuh.ac.in
+
+## Run on laptop (VS Code / CMD)
+```cmd
+cd Downloads\VinuUpdates-VSCode-Code\VinuUpdates
+pip install -r requirements.txt
+python app.py
+```
+Open in Chrome address bar: `http://127.0.0.1:5000`
+Stop server: press `Ctrl + C` in CMD.
+
+Or open only the website files: double-click `index.html`.
+
+## Update code on GitHub (after editing files)
+Your repo: https://github.com/VinuUpdates/VinuUpdates
+```cmd
+git add .
+git commit -m "VinuUpdates v2 subjects marks memo school inter diploma"
+git push
+```
+GitHub Pages live site (HTML/CSS/JS): https://vinuupdates.github.io/VinuUpdates/
+Settings → Pages → Deploy from a branch → `main` → `/(root)` → Save. Wait 2–3 minutes after push.
+Note: GitHub Pages cannot run Python `app.py`; Python runs on your laptop only.
+
+## Deploy on Vercel (free, static website)
+Install Node.js first from nodejs.org, then in CMD inside the VinuUpdates folder:
+```cmd
+npm i -g vercel
+vercel login
+vercel
+vercel --prod
+```
+- `vercel` = first deploy (answer questions: link to your account, project name `vinuupdates`, root directory `./`).
+- `vercel --prod` = publish final production link.
+- For later updates: edit files, then run `vercel --prod` again, or connect the GitHub repo in Vercel dashboard for auto-deploy on every `git push`.
+- This deploys the HTML/CSS/JS website. Flask `app.py` is for local laptop running.
+
+## Security rules
+- Never put GitHub/Vercel password, token, OTP or secret key in code, README or chat.
+- Login only through official browser windows.
+- Student name / father name / hall ticket typed on the website stays in that browser — this code does not collect or store it.

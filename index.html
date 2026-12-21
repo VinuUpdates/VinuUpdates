@@ -3,85 +3,127 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VinuUpdates — JNTUH Results, Subjects & Regulations</title>
-<meta name="description" content="VinuUpdates by Vinayak Bommakanti: JNTUH results, subjects, syllabus, hall ticket decoder, regulations R25 R22 R18 for BTech, BPharmacy, MBA, MCA, MTech. Student-made, not official JNTUH.">
+<title>VinuUpdates — Results, Subjects, Syllabus & Timetables</title>
+<meta name="description" content="VinuUpdates by Vinayak Bommakanti: JNTUH, School SSC, Intermediate and Diploma results, subject-wise syllabus, credits and marks, timetables, autonomous and non-autonomous college updates, Telangana. Student-made, not official.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='black'/%3E%3Cpath d='M18 22 L50 82 L82 22 L64 22 L50 52 L36 22 Z' fill='white'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <header class="topbar">
-  <div class="brand"><span class="logo">VU</span><div><h1>VinuUpdates</h1><p>JNTUH Results • Subjects • Regulations</p></div></div>
+  <a class="brand" href="#top" aria-label="VinuUpdates home">
+    <!-- Own VinuUpdates V logo: white V in black rounded square, triangle-inspired -->
+    <svg class="logo" viewBox="0 0 100 100" role="img" aria-label="VinuUpdates V logo"><rect width="100" height="100" rx="20" fill="#fff"/><path d="M16 20 L50 84 L84 20 L65 20 L50 54 L35 20 Z" fill="#000"/></svg>
+    <span><strong>VinuUpdates</strong><small>Results • Subjects • Syllabus • Timetables</small></span>
+  </a>
   <nav>
-    <a href="#results">Results</a><a href="#subjects">Subjects</a><a href="#decoder">Hall Ticket</a>
-    <a href="#regulations">Regulations</a><a href="#papers">Question Papers</a><a href="#timetables">Timetables</a>
+    <a href="#results">Results</a><a href="#subjects">Subjects</a><a href="#memo">Marks Memo</a>
+    <a href="#timetables">Timetables</a><a href="#school">School / Inter / Diploma</a><a href="#autonomous">Autonomous</a>
   </nav>
 </header>
 
-<section class="hero">
-  <p class="pill">Student-made website • Not official JNTUH</p>
-  <h2>JNTUH Updates for Every Student</h2>
-  <p>BTech • BPharmacy • MBA • MCA • MTech • MPharmacy • PharmD</p>
+<section class="hero" id="top">
+  <svg class="hero-logo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#fff"/><path d="M16 20 L50 84 L84 20 L65 20 L50 54 L35 20 Z" fill="#000"/></svg>
+  <p class="pill">Student-made website • Not official JNTUH / Board</p>
+  <h1>VinuUpdates</h1>
+  <p class="sub">JNTUH • School SSC • Intermediate • Diploma — Telangana</p>
+  <p>BTech • MTech • BPharmacy • MPharmacy • MBA • MCA • PharmD</p>
   <p class="credit">Created by Vinayak Bommakanti © 2026–2029</p>
-  <div class="searchbox"><input id="globalSearch" type="search" placeholder="Search subject, result, regulation... e.g. CSE, R22, BPharmacy"></div>
+  <div class="searchbox"><input id="globalSearch" type="search" placeholder="Search subject, course, regulation, result… e.g. Machine Learning, R22, SSC"></div>
 </section>
 
 <main>
 <section id="results" class="section searchable">
-  <h2>📢 Latest Result Updates</h2>
+  <h2>📢 Results With Credits &amp; Marks</h2>
+  <p class="note">Real results open only on official portals with your hall ticket / PIN. The table below is a <strong>SAMPLE format only — not a real result</strong>.</p>
   <div class="grid">
-    <article class="card"><h3>BTech Results</h3><p>Check semester results with marks on the official JNTUH portal using your hall ticket number.</p><a class="btn" href="https://results.jntuh.ac.in" target="_blank" rel="noopener">Open Official Results</a></article>
-    <article class="card"><h3>BPharmacy Results</h3><p>Regular, supplementary, RC/RV result updates for BPharmacy students.</p><a class="btn" href="https://results.jntuh.ac.in" target="_blank" rel="noopener">Check Results</a></article>
-    <article class="card"><h3>Results With Marks</h3><p>Subject-wise internal, external, total, grade and Pass/Fail memo format.</p><table><tr><th>Subject</th><th>Int</th><th>Ext</th><th>Total</th><th>Grade</th></tr><tr><td>Example Subject</td><td>22</td><td>55</td><td>77</td><td>A</td></tr></table></article>
+    <article class="card"><h3>JNTUH Results</h3><p>BTech, MTech, BPharmacy, MPharmacy, MBA, MCA, PharmD — regular, supplementary, RC/RV.</p><a class="btn" href="https://results.jntuh.ac.in" target="_blank" rel="noopener">Official JNTUH Results</a></article>
+    <article class="card"><h3>All Technology Courses</h3><p>BTech (all branches), MTech, MCA, MBA, BPharmacy, MPharmacy, PharmD, Diploma (SBTET).</p><a class="btn" href="#subjects">Open Subjects</a></article>
+    <article class="card wide"><h3>Sample Marks Memo Format</h3>
+      <div class="tablewrap"><table>
+      <tr><th>Subject</th><th>Internal</th><th>External</th><th>Total</th><th>Credits</th><th>Grade</th><th>Result</th></tr>
+      <tr><td>Sample Subject 1</td><td>22/25</td><td>55/75</td><td>77/100</td><td>3</td><td>A</td><td>PASS</td></tr>
+      <tr><td>Sample Subject 2</td><td>20/25</td><td>48/75</td><td>68/100</td><td>4</td><td>B</td><td>PASS</td></tr>
+      <tr><td>Sample Lab</td><td>23/25</td><td>65/75</td><td>88/100</td><td>1.5</td><td>A+</td><td>PASS</td></tr>
+      </table></div><p class="note">Sample only. Your real internal, external, total, credits and grade come from the official portal / college memo.</p></article>
   </div>
 </section>
 
 <section id="subjects" class="section searchable">
-  <h2>📚 Subjects & Syllabus</h2>
-  <div class="tabs">
-    <button class="tab active" data-course="btech">BTech CSE (AI & ML)</button>
-    <button class="tab" data-course="bpharm">BPharmacy</button>
-    <button class="tab" data-course="other">Other Courses</button>
-  </div>
+  <h2>📚 Subjects, Regulations &amp; Syllabus — Subject Wise</h2>
+  <p class="note">Tap any subject card — it opens that subject detail: regulation, semester, credits, units and syllabus points.</p>
+  <div class="tabs" id="courseTabs"></div>
   <div id="subjectList" class="grid"></div>
-</section>
-
-<section id="decoder" class="section">
-  <h2>🎫 Hall Ticket Decoder</h2>
-  <p>Enter hall ticket number. Example: 22XXXXXX12</p>
-  <div class="decoder"><input id="hallTicket" maxlength="12" placeholder="Enter hall ticket number"><button id="decodeBtn">Decode</button></div>
-  <div id="decodeResult" class="result-box">Your decoded details and Google search words will show here.</div>
-</section>
-
-<section id="regulations" class="section searchable">
-  <h2>📖 Regulations R25 / R22 / R18</h2>
-  <div class="grid">
-    <article class="card"><h3>R25</h3><p>New regulation for latest admitted batches. Check syllabus and credit structure.</p></article>
-    <article class="card"><h3>R22</h3><p>Regulation for 2022 onwards batches. Subjects, labs and electives.</p></article>
-    <article class="card"><h3>R18</h3><p>Old regulation. Supplementary and backlog subject details.</p></article>
+  <div id="subjectDetail" class="detail" hidden></div>
+  <div class="grid" style="margin-top:18px">
+    <article class="card"><h3>R25 Regulation</h3><p>Latest admitted batches. Check your college / JNTUH syllabus PDF for exact credits.</p><a class="btn" href="https://jntuh.ac.in" target="_blank" rel="noopener">Official JNTUH</a></article>
+    <article class="card"><h3>R22 Regulation</h3><p>2022 onwards batches — subjects, labs, electives, credits.</p><a class="btn" href="https://jntuh.ac.in" target="_blank" rel="noopener">Official JNTUH</a></article>
+    <article class="card"><h3>R18 Regulation</h3><p>Older batches — supplementary / backlog subjects and credits.</p><a class="btn" href="https://jntuh.ac.in" target="_blank" rel="noopener">Official JNTUH</a></article>
   </div>
 </section>
 
-<section id="papers" class="section searchable">
-  <h2>📝 Previous Question Papers</h2>
-  <div class="grid">
-    <article class="card"><h3>BTech Question Papers</h3><p>Branch-wise and semester-wise previous papers for practice.</p></article>
-    <article class="card"><h3>BPharmacy Question Papers</h3><p>Semester-wise papers for BPharmacy students.</p></article>
-    <article class="card"><h3>Important Questions</h3><p>Unit-wise important questions before exams.</p></article>
-  </div>
+<section id="memo" class="section">
+  <h2>🎫 Hall Ticket &amp; Marks Memo</h2>
+  <p class="note">Privacy: details you type stay in your browser only. Nothing is sent or saved by this website. This makes a memo <em>format</em> — real marks only from official portal / college.</p>
+  <form id="memoForm" class="form">
+    <label>Student Name<input id="mName" placeholder="Your full name" autocomplete="off"></label>
+    <label>Father Name<input id="mFather" placeholder="Father name" autocomplete="off"></label>
+    <label>Hall Ticket No<input id="mHall" placeholder="Hall ticket number" autocomplete="off"></label>
+    <label>Batch Year<input id="mBatch" placeholder="e.g. 2022-2026" autocomplete="off"></label>
+    <label>Course / Branch<input id="mCourse" placeholder="e.g. BTech CSE (AI & ML)" autocomplete="off"></label>
+    <label>Regulation / Semester<input id="mReg" placeholder="e.g. R22 • 4-1" autocomplete="off"></label>
+  </form>
+  <h3>Subject Marks (type your marks)</h3>
+  <div id="markRows"></div>
+  <div class="rowbtns"><button type="button" id="addRow">+ Add Subject</button><button type="button" id="makeMemo" class="primary">Generate Memo</button><button type="button" id="printMemo">Print / Save PDF</button></div>
+  <div id="memoOut" class="memo-out">Your memo format will show here.</div>
+
+  <h3 style="margin-top:34px">Hall Ticket Decoder</h3>
+  <div class="decoder"><input id="hallTicket" maxlength="14" placeholder="Enter hall ticket number"><button id="decodeBtn" type="button">Decode</button></div>
+  <div id="decodeResult" class="result-box">Decoded details and search words will show here.</div>
 </section>
 
 <section id="timetables" class="section searchable">
-  <h2>🗓️ Exam Timetables & Notifications</h2>
+  <h2>🗓️ Updates, Timetables &amp; Notifications</h2>
   <div class="grid">
-    <article class="card"><h3>Exam Notifications</h3><p>Latest JNTUH exam fee and timetable notifications.</p><a class="btn" href="https://jntuh.ac.in" target="_blank" rel="noopener">Official JNTUH Website</a></article>
-    <article class="card"><h3>Academic Calendar</h3><p>Semester start, exams, holidays and result dates.</p></article>
-    <article class="card"><h3>All Courses</h3><p>BTech, BPharmacy, MTech, MPharmacy, MBA, MCA, PharmD updates.</p></article>
+    <article class="card"><h3>JNTUH Exam Timetables</h3><p>Exam fee notifications, timetables, academic calendar — check official JNTUH site.</p><a class="btn" href="https://jntuh.ac.in" target="_blank" rel="noopener">JNTUH Notifications</a></article>
+    <article class="card"><h3>JNTUH Results Updates</h3><p>Latest declared results list on official results portal.</p><a class="btn" href="https://results.jntuh.ac.in" target="_blank" rel="noopener">Results Portal</a></article>
+    <article class="card"><h3>Previous Question Papers</h3><p>Practice subject-wise previous papers from your college library / department and official syllabus units above.</p><a class="btn" href="#subjects">Subject Wise</a></article>
+    <article class="card"><h3>SSC / Inter / Diploma Timetables</h3><p>Board exam timetables are announced on each board official website below.</p><a class="btn" href="#school">Open Boards</a></article>
+  </div>
+</section>
+
+<section id="school" class="section searchable">
+  <h2>🏫 School, Intermediate &amp; Diploma — Telangana</h2>
+  <div class="grid">
+    <article class="card"><h3>School SSC (10th) Results</h3><p>Telangana Board of Secondary Education. Results, hall tickets, syllabus / textbooks updates.</p>
+      <a class="btn" href="https://bse.telangana.gov.in" target="_blank" rel="noopener">BSE Telangana Official</a>
+      <a class="btn ghost" href="https://results.bse.telangana.gov.in" target="_blank" rel="noopener">SSC Results Portal</a></article>
+    <article class="card"><h3>Intermediate (1st &amp; 2nd Year) Results</h3><p>Telangana Board of Intermediate Education — IPE results, marks memo, syllabus, timetables.</p>
+      <a class="btn" href="https://tgbie.cgg.gov.in" target="_blank" rel="noopener">TGBIE Official</a>
+      <a class="btn ghost" href="https://results.cgg.gov.in" target="_blank" rel="noopener">Inter Results Portal</a></article>
+    <article class="card"><h3>Diploma (Polytechnic) Results</h3><p>SBTET Telangana — diploma semester results by PIN, schemes C24/C21/C18, syllabus and timetables.</p>
+      <a class="btn" href="https://sbtet.telangana.gov.in" target="_blank" rel="noopener">SBTET Telangana Official</a></article>
+    <article class="card"><h3>School &amp; Inter Syllabus</h3><p>Subject-wise syllabus: SSC subjects (Telugu, Hindi, English, Maths, Science, Social) and Inter groups (MPC, BiPC, CEC, MEC, HEC, Vocational). Confirm exact syllabus on board official sites above.</p></article>
+    <article class="card"><h3>Diploma Syllabus</h3><p>Branches: CSE, ECE, EEE, Mechanical, Civil, Pharmacy and more — scheme-wise (C24/C21/C18) on SBTET official site.</p>
+      <a class="btn" href="https://sbtet.telangana.gov.in" target="_blank" rel="noopener">SBTET Syllabus / Updates</a></article>
+  </div>
+</section>
+
+<section id="autonomous" class="section searchable">
+  <h2>🏛️ Autonomous &amp; Non-Autonomous Colleges</h2>
+  <div class="grid">
+    <article class="card"><h3>Autonomous Colleges</h3><p>College sets its own syllabus, exams, timetables and results (degree from university). Check <strong>your college official website / exam cell</strong> for results, credits and marks memo. JNTUH portal may not show autonomous internal results.</p></article>
+    <article class="card"><h3>Non-Autonomous (Affiliated) Colleges</h3><p>JNTUH syllabus, regulations (R25/R22/R18), exams and results. Check results on official JNTUH portal with hall ticket number.</p>
+      <a class="btn" href="https://results.jntuh.ac.in" target="_blank" rel="noopener">JNTUH Results</a></article>
+    <article class="card"><h3>How To Know?</h3><p>Ask your college exam cell or check college website “Autonomous” status and regulation on your hall ticket / memo. When in doubt, confirm with college — do not trust random result sites.</p></article>
   </div>
 </section>
 </main>
 
 <footer>
+  <svg class="foot-logo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="20" fill="#fff"/><path d="M16 20 L50 84 L84 20 L65 20 L50 54 L35 20 Z" fill="#000"/></svg>
   <p><strong>VinuUpdates</strong> — Created by Vinayak Bommakanti © 2026–2029</p>
-  <p>Student-made website for education purpose. Not official JNTUH. Always confirm results on official JNTUH portal.</p>
+  <p>Student-made website for education purpose. Not official JNTUH, BSE, TGBIE or SBTET. Always confirm results, syllabus and timetables on official portals / your college.</p>
 </footer>
 <script src="js/app.js"></script>
 </body>
