@@ -72,7 +72,7 @@ def favicon():
 def info():
     return {
         "website": "VinuUpdates",
-        "version": 4,
+        "version": 5,
         "creator": "Vinayak Bommakanti",
         "copyright": "2026-2029",
         "courses": ["BTech", "MTech", "BPharmacy", "MPharmacy", "MBA", "MCA",
