@@ -1,0 +1,47 @@
+name: Check JNTUH Results Announced
+
+# VinuUpdates v4 - auto-check official JNTUH results portal every 6 hours.
+# If a new result is announced, data/results.json is updated and committed,
+# and GitHub Pages then shows it in "JNTUH Results Announced".
+# No secrets needed: uses the default GITHUB_TOKEN.
+# One-time setup in the repo: Settings -> Actions -> General ->
+# Workflow permissions -> "Read and write permissions" -> Save.
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"   # every 6 hours (UTC)
+  workflow_dispatch: {}      # manual run button in Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: check-jntuh-results
+  cancel-in-progress: false
+
+jobs:
+  check-results:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get website code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check official JNTUH results portal
+        run: python scripts/check_jntuh_results.py
+
+      - name: Commit results update only if changed
+        run: |
+          if git diff --quiet -- data/results.json; then
+            echo "No change in data/results.json - nothing to commit."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/results.json
+            git commit -m "Auto update JNTUH results announcements"
+            git push
+          fi
