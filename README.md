@@ -1,4 +1,4 @@
-# VinuUpdates v3 — VS Code Website Project
+# VinuUpdates v4 — VS Code Website Project
 
 Created by **Vinayak Bommakanti © 2026–2029**
 
@@ -12,7 +12,83 @@ and timetables on official portals / your college.
 
 ---
 
-## What is new in v3
+## What is new in v4 (26 Dec 2026)
+
+### 1. Logo big problem FIXED
+Logo sizes are now fixed small everywhere, with width/height in the HTML
+and max-width/max-height in CSS, so the logo can never come big on
+GitHub Pages / phone:
+- Top header logo: 40px (36px on phone)
+- Hero (main) logo: 72px (56px on phone)
+- Footer logo: 32px
+- App icons (192/512) are only for Add to Home Screen, never shown big in page.
+
+### 2. 🔔 JNTUH Results Announced — automatic check
+New section at the top of the website:
+- **Latest Announced Results** — real announcements from the official
+  JNTUH results portal, with date, NEW badge (last 7 days) and
+  "Check on Official Portal" button.
+- **Upcoming / Watching** — e.g. BTech 4-1 (Nov/Dec 2026) Regular:
+  "Waiting — not announced yet." No date is promised.
+- **Last checked** time is shown on the website.
+
+How it works (real automation, not fake):
+- `scripts/check_jntuh_results.py` reads the official portal
+  announcements page and updates `data/results.json`.
+- `.github/workflows/check-jntuh-results.yml` runs it automatically
+  **every 6 hours** on GitHub and commits only if a new result came.
+- GitHub Pages then shows the new announcement on VinuUpdates.
+- Honest limit: announcement shows after the next 6-hour check, not
+  instantly. Always confirm marks on https://results.jntuh.ac.in
+- If the portal cannot be reached, old data stays — nothing is invented.
+
+### Update your GitHub website to v4 — one by one
+1. Download and extract `VinuUpdates-VSCode-Code-v4.zip`.
+2. Open extracted `VinuUpdates-v4` folder. Copy **everything inside it**.
+   IMPORTANT: also copy the hidden **`.github`** folder — if you do not
+   see it, in File Explorer tick View → Show → Hidden items.
+3. Paste into your old laptop **VinuUpdates** repo folder → Replace.
+4. Open that folder in VS Code → Terminal → New Terminal, one by one:
+
+```
+git add .
+```
+
+```
+git commit -m "VinuUpdates v4 small logo JNTUH results announced auto check"
+```
+
+```
+git push
+```
+
+5. Wait 2–3 minutes. Open https://vinuupdates.github.io/VinuUpdates/
+   in Chrome address bar. Logo will be small, 🔔 section at top.
+
+### Turn ON automatic results check — one time only
+1. Open https://github.com/VinuUpdates/VinuUpdates in Chrome.
+2. Click **Settings** → **Actions** → **General**.
+3. Scroll to **Workflow permissions** → select
+   **Read and write permissions** → **Save**.
+4. Click **Actions** tab → **Check JNTUH Results Announced** →
+   **Run workflow** → **Run workflow** (green button).
+5. Wait 1 minute. Green tick = working. After that it runs
+   automatically every 6 hours. No password/token needed.
+
+### Run on laptop
+```
+pip install -r requirements.txt
+python app.py
+```
+Open http://127.0.0.1:5000 — Python runs on laptop only;
+GitHub Pages serves HTML/CSS/JS + data/results.json.
+
+New v4 files: `data/results.json`, `scripts/check_jntuh_results.py`,
+`.github/workflows/check-jntuh-results.yml`.
+
+---
+
+## What was new in v3
 
 1. **Global search** — type subject / course / regulation (e.g. Machine
    Learning, R22, SSC); matching subjects and sections show live, tap to open.
@@ -47,7 +123,7 @@ There is **no SGPA/CGPA calculator / calculation bar** in this website.
 ## Folder structure
 
 ```
-VinuUpdates-v3/
+VinuUpdates-v4/
 ├── index.html
 ├── manifest.json
 ├── sw.js

@@ -1,12 +1,13 @@
-// VinuUpdates v3 service worker — offline cache for pages already opened.
+// VinuUpdates v4 service worker — offline cache for pages already opened.
 // Relative paths only, so it works on GitHub Pages under /VinuUpdates/ too.
-const CACHE = "vinuupdates-v3";
+const CACHE = "vinuupdates-v4";
 const ASSETS = [
   "./",
   "./index.html",
   "./css/style.css",
   "./js/app.js",
   "./manifest.json",
+  "./data/results.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png"
 ];

@@ -1,5 +1,5 @@
 """
-VinuUpdates v3 - Python Flask server
+VinuUpdates v4 - Python Flask server
 Created by Vinayak Bommakanti (c) 2026-2029
 Student-made website, not official JNTUH / BSE / TGBIE / SBTET.
 
@@ -57,6 +57,12 @@ def service_worker():
                                mimetype="application/javascript")
 
 
+@app.route("/data/<path:filename>")
+def data_files(filename):
+    return send_from_directory(os.path.join(BASE_DIR, "data"), filename,
+                               mimetype="application/json")
+
+
 @app.route("/favicon.ico")
 def favicon():
     return Response(LOGO_SVG, mimetype="image/svg+xml")
@@ -66,7 +72,7 @@ def favicon():
 def info():
     return {
         "website": "VinuUpdates",
-        "version": 3,
+        "version": 4,
         "creator": "Vinayak Bommakanti",
         "copyright": "2026-2029",
         "courses": ["BTech", "MTech", "BPharmacy", "MPharmacy", "MBA", "MCA",
@@ -76,7 +82,7 @@ def info():
                      "favourites and recently viewed (browser only)",
                      "share buttons", "PWA offline / add to home screen",
                      "large-text toggle", "mobile bottom navigation",
-                     "updates category filter",
+                     "updates category filter", "JNTUH results announced auto-check",
                      "subject-wise syllabus", "credits and marks memo format",
                      "hall ticket decoder", "timetables and notifications",
                      "autonomous and non-autonomous guidance"],
