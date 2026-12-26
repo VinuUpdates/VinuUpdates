@@ -1,5 +1,5 @@
 """
-VinuUpdates v2 - Python Flask server
+VinuUpdates v3 - Python Flask server
 Created by Vinayak Bommakanti (c) 2026-2029
 Student-made website, not official JNTUH / BSE / TGBIE / SBTET.
 
@@ -40,6 +40,23 @@ def js_files(filename):
     return send_from_directory(os.path.join(BASE_DIR, "js"), filename)
 
 
+@app.route("/icons/<path:filename>")
+def icon_files(filename):
+    return send_from_directory(os.path.join(BASE_DIR, "icons"), filename)
+
+
+@app.route("/manifest.json")
+def manifest():
+    return send_from_directory(BASE_DIR, "manifest.json",
+                               mimetype="application/manifest+json")
+
+
+@app.route("/sw.js")
+def service_worker():
+    return send_from_directory(BASE_DIR, "sw.js",
+                               mimetype="application/javascript")
+
+
 @app.route("/favicon.ico")
 def favicon():
     return Response(LOGO_SVG, mimetype="image/svg+xml")
@@ -49,13 +66,18 @@ def favicon():
 def info():
     return {
         "website": "VinuUpdates",
-        "version": 2,
+        "version": 3,
         "creator": "Vinayak Bommakanti",
         "copyright": "2026-2029",
         "courses": ["BTech", "MTech", "BPharmacy", "MPharmacy", "MBA", "MCA",
                     "PharmD", "Diploma", "Intermediate", "School SSC"],
         "regulations": ["R25", "R22", "R18"],
-        "features": ["subject-wise syllabus", "credits and marks memo format",
+        "features": ["global search", "branch and semester filter",
+                     "favourites and recently viewed (browser only)",
+                     "share buttons", "PWA offline / add to home screen",
+                     "large-text toggle", "mobile bottom navigation",
+                     "updates category filter",
+                     "subject-wise syllabus", "credits and marks memo format",
                      "hall ticket decoder", "timetables and notifications",
                      "autonomous and non-autonomous guidance"],
         "official_portals": {

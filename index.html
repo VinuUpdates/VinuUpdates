@@ -5,19 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VinuUpdates — Results, Subjects, Syllabus & Timetables</title>
 <meta name="description" content="VinuUpdates by Vinayak Bommakanti: JNTUH, School SSC, Intermediate and Diploma results, subject-wise syllabus, credits and marks, timetables, autonomous and non-autonomous college updates, Telangana. Student-made, not official.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='black'/%3E%3Cpath d='M18 22 L50 82 L82 22 L64 22 L50 52 L36 22 Z' fill='white'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <header class="topbar">
   <a class="brand" href="#top" aria-label="VinuUpdates home">
-    <!-- Own VinuUpdates V logo: white V in black rounded square, triangle-inspired -->
     <svg class="logo" viewBox="0 0 100 100" role="img" aria-label="VinuUpdates V logo"><rect width="100" height="100" rx="20" fill="#fff"/><path d="M16 20 L50 84 L84 20 L65 20 L50 54 L35 20 Z" fill="#000"/></svg>
     <span><strong>VinuUpdates</strong><small>Results • Subjects • Syllabus • Timetables</small></span>
   </a>
   <nav>
     <a href="#results">Results</a><a href="#subjects">Subjects</a><a href="#memo">Marks Memo</a>
-    <a href="#timetables">Timetables</a><a href="#school">School / Inter / Diploma</a><a href="#autonomous">Autonomous</a>
+    <a href="#timetables">Updates</a><a href="#school">School / Inter / Diploma</a><a href="#autonomous">Autonomous</a>
+    <button type="button" id="fontToggle" class="ghostbtn" aria-label="Toggle large font">A+ Large Text</button>
   </nav>
 </header>
 
@@ -28,10 +31,28 @@
   <p class="sub">JNTUH • School SSC • Intermediate • Diploma — Telangana</p>
   <p>BTech • MTech • BPharmacy • MPharmacy • MBA • MCA • PharmD</p>
   <p class="credit">Created by Vinayak Bommakanti © 2026–2029</p>
-  <div class="searchbox"><input id="globalSearch" type="search" placeholder="Search subject, course, regulation, result… e.g. Machine Learning, R22, SSC"></div>
+  <div class="searchbox">
+    <input id="globalSearch" type="search" placeholder="Search subject, course, regulation, result… e.g. Machine Learning, R22, SSC" aria-label="Search VinuUpdates">
+    <div id="searchResults" class="search-results" hidden></div>
+  </div>
+  <div class="rowbtns center">
+    <button type="button" id="copyLinkBtn">🔗 Copy Website Link</button>
+    <a class="btn ghost" id="whatsShare" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
+    <button type="button" id="installBtn" hidden>📲 Add to Home Screen</button>
+  </div>
+  <p class="note small">Tip: tap ☆ on any subject to save it in Favourites. Favourites stay in your phone/browser only.</p>
 </section>
 
 <main>
+<section id="favourites" class="section">
+  <h2>⭐ My Favourites &amp; Recently Viewed</h2>
+  <p class="note">Saved in your browser only. Nothing is sent or collected.</p>
+  <h3>Favourite Subjects</h3>
+  <div id="favList" class="grid"><p class="note">No favourites yet — tap ☆ on a subject below.</p></div>
+  <h3 style="margin-top:26px">Recently Viewed</h3>
+  <div id="recentList" class="grid"><p class="note">Subjects you open will show here.</p></div>
+</section>
+
 <section id="results" class="section searchable">
   <h2>📢 Results With Credits &amp; Marks</h2>
   <p class="note">Real results open only on official portals with your hall ticket / PIN. The table below is a <strong>SAMPLE format only — not a real result</strong>.</p>
@@ -44,14 +65,18 @@
       <tr><td>Sample Subject 1</td><td>22/25</td><td>55/75</td><td>77/100</td><td>3</td><td>A</td><td>PASS</td></tr>
       <tr><td>Sample Subject 2</td><td>20/25</td><td>48/75</td><td>68/100</td><td>4</td><td>B</td><td>PASS</td></tr>
       <tr><td>Sample Lab</td><td>23/25</td><td>65/75</td><td>88/100</td><td>1.5</td><td>A+</td><td>PASS</td></tr>
-      </table></div><p class="note">Sample only. Your real internal, external, total, credits and grade come from the official portal / college memo.</p></article>
+      </table></div><p class="note">SAMPLE only. Your real internal, external, total, credits and grade come from the official portal / college memo.</p></article>
   </div>
 </section>
 
 <section id="subjects" class="section searchable">
   <h2>📚 Subjects, Regulations &amp; Syllabus — Subject Wise</h2>
-  <p class="note">Tap any subject card — it opens that subject detail: regulation, semester, credits, units and syllabus points.</p>
+  <p class="note">Tap any subject card — it opens that subject detail: regulation, semester, credits, units and syllabus points. CSE (AI &amp; ML) and BPharmacy lists are shown here; other branches link out to the official syllabus — confirm exact subjects there.</p>
   <div class="tabs" id="courseTabs"></div>
+  <div class="filterrow">
+    <label for="semFilter"><strong>Semester:</strong></label>
+    <select id="semFilter" aria-label="Filter subjects by semester"></select>
+  </div>
   <div id="subjectList" class="grid"></div>
   <div id="subjectDetail" class="detail" hidden></div>
   <div class="grid" style="margin-top:18px">
@@ -84,11 +109,21 @@
 
 <section id="timetables" class="section searchable">
   <h2>🗓️ Updates, Timetables &amp; Notifications</h2>
-  <div class="grid">
-    <article class="card"><h3>JNTUH Exam Timetables</h3><p>Exam fee notifications, timetables, academic calendar — check official JNTUH site.</p><a class="btn" href="https://jntuh.ac.in" target="_blank" rel="noopener">JNTUH Notifications</a></article>
-    <article class="card"><h3>JNTUH Results Updates</h3><p>Latest declared results list on official results portal.</p><a class="btn" href="https://results.jntuh.ac.in" target="_blank" rel="noopener">Results Portal</a></article>
-    <article class="card"><h3>Previous Question Papers</h3><p>Practice subject-wise previous papers from your college library / department and official syllabus units above.</p><a class="btn" href="#subjects">Subject Wise</a></article>
-    <article class="card"><h3>SSC / Inter / Diploma Timetables</h3><p>Board exam timetables are announced on each board official website below.</p><a class="btn" href="#school">Open Boards</a></article>
+  <p class="note"><strong>Snapshot note (26 Dec 2026):</strong> this section is a dated snapshot of where to check — it is not live automatic alerts. Always confirm the latest result, timetable and notification on the official portal linked in each card.</p>
+  <div class="tabs" id="updateChips">
+    <button type="button" class="tab active" data-cat="all">All</button>
+    <button type="button" class="tab" data-cat="results">Results</button>
+    <button type="button" class="tab" data-cat="timetables">Timetables</button>
+    <button type="button" class="tab" data-cat="notifications">Notifications</button>
+    <button type="button" class="tab" data-cat="papers">Papers</button>
+  </div>
+  <div class="grid" id="updateGrid">
+    <article class="card update-card" data-cat="timetables notifications"><h3>JNTUH Exam Timetables</h3><p>Exam fee notifications, timetables, academic calendar — check official JNTUH site.</p><a class="btn" href="https://jntuh.ac.in" target="_blank" rel="noopener">JNTUH Notifications</a></article>
+    <article class="card update-card" data-cat="results"><h3>JNTUH Results Updates</h3><p>Latest declared results list on official results portal.</p><a class="btn" href="https://results.jntuh.ac.in" target="_blank" rel="noopener">Results Portal</a></article>
+    <article class="card update-card" data-cat="papers"><h3>Previous Question Papers</h3><p>Practice subject-wise previous papers from your college library / department and official syllabus units above.</p><a class="btn" href="#subjects">Subject Wise</a></article>
+    <article class="card update-card" data-cat="timetables"><h3>SSC / Inter / Diploma Timetables</h3><p>Board exam timetables are announced on each board official website below.</p><a class="btn" href="#school">Open Boards</a></article>
+    <article class="card update-card" data-cat="notifications results"><h3>RC / RV &amp; Supplementary</h3><p>Recounting / revaluation and supplementary exam notices come on the official JNTUH website — check dates there, do not trust random sites.</p><a class="btn" href="https://jntuh.ac.in" target="_blank" rel="noopener">Official JNTUH</a></article>
+    <article class="card update-card" data-cat="papers notifications"><h3>Syllabus &amp; Regulations PDFs</h3><p>R25 / R22 / R18 syllabus and regulation documents are on the official JNTUH website.</p><a class="btn" href="https://jntuh.ac.in" target="_blank" rel="noopener">Official JNTUH</a></article>
   </div>
 </section>
 
@@ -118,13 +153,37 @@
     <article class="card"><h3>How To Know?</h3><p>Ask your college exam cell or check college website “Autonomous” status and regulation on your hall ticket / memo. When in doubt, confirm with college — do not trust random result sites.</p></article>
   </div>
 </section>
+
+<section id="more" class="section">
+  <h2>➕ More</h2>
+  <div class="grid">
+    <article class="card"><h3>Share VinuUpdates</h3><p>Send this website to your friends.</p>
+      <button type="button" id="copyLinkBtn2">🔗 Copy Website Link</button>
+      <a class="btn ghost" id="whatsShare2" href="#" target="_blank" rel="noopener">Share on WhatsApp</a></article>
+    <article class="card"><h3>Reading Size</h3><p>Make letters big for easy reading. Your choice is saved in your browser.</p>
+      <button type="button" id="fontToggle2">A+ Large Text On / Off</button></article>
+    <article class="card"><h3>Add to Home Screen</h3><p>On phone: browser menu → <strong>Add to Home Screen</strong>. VinuUpdates opens like an app and works offline for pages you already opened.</p></article>
+    <article class="card"><h3>About</h3><p>VinuUpdates v3 — Created by Vinayak Bommakanti © 2026–2029. Student-made website, not official JNTUH / BSE / TGBIE / SBTET.</p></article>
+  </div>
+</section>
 </main>
 
 <footer>
   <svg class="foot-logo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="20" fill="#fff"/><path d="M16 20 L50 84 L84 20 L65 20 L50 54 L35 20 Z" fill="#000"/></svg>
-  <p><strong>VinuUpdates</strong> — Created by Vinayak Bommakanti © 2026–2029</p>
+  <p><strong>VinuUpdates v3</strong> — Created by Vinayak Bommakanti © 2026–2029</p>
   <p>Student-made website for education purpose. Not official JNTUH, BSE, TGBIE or SBTET. Always confirm results, syllabus and timetables on official portals / your college.</p>
 </footer>
+
+<button type="button" id="backTop" aria-label="Back to top">⬆ Top</button>
+
+<nav class="bottomnav" aria-label="Mobile navigation">
+  <a href="#top">🏠<span>Home</span></a>
+  <a href="#subjects">📚<span>Subjects</span></a>
+  <a href="#results">📢<span>Results</span></a>
+  <a href="#memo">🎫<span>Memo</span></a>
+  <a href="#more">➕<span>More</span></a>
+</nav>
+
 <script src="js/app.js"></script>
 </body>
 </html>
